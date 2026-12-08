@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes d = 1, for which the source gives A(1) = 2. The rotation coordinate starts at i + 1. The letter threshold is never reached by an irrationality argument, and the length-one progression includes k = 0.",
+      "clause": "fibonacci-word",
+      "conclusion": "The Boolean function reads the same infinite fixed point as the manuscript.",
+      "definitions": "Proposition 4.1 gives τ = (1 + √5)/2 and zero on (τ⁻², 1). The target uses τ⁻² = 2 − τ and encodes zero by true.",
+      "dependencies": "The target imports Mathlib's GoldenRatio and ConditionallyCompleteLattice.Basic. The proof imports FibonacciMapBound from TrureTuring ae730907a652f2aa2eabd563a82c9a38e038b9d3 and uses MechanicalGoldenBridge to identify the same word.",
+      "hypotheses": "At each i ≥ 0 the fractional part lies in [0,1). If it equalled 2 − τ, then (i + 2)τ would be an integer, contradicting irrationality.",
+      "nonvacuity": "Length one is realized at start zero by its actual letter. The set of admissible lengths has a finite upper bound for each positive difference and its natural supremum is a member, as proved explicitly in FibonacciMapBound. This also justifies natural subtraction by one.",
+      "quantifiers": "The zero-based index i ranges over ℕ.",
+      "scope_and_credit": "Gandhar Joshi and Dan Rust posed Conjecture 4.24 in arXiv:2501.05830v2, p. 20. Their Theorems 4.6 and 4.15 classify the maximum by step distance. TrureTuring proves the full strict bound in D5.S1.Words.result at ae730907a652f2aa2eabd563a82c9a38e038b9d3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes d = 1, for which the source gives A(1) = 2. The rotation coordinate starts at i + 1. The letter threshold is never reached by an irrationality argument, and the length-one progression includes k = 0.",
+      "clause": "maximum-length",
+      "conclusion": "The set is nonempty and bounded at positive d, so its natural supremum gives the attained global maximum.",
+      "definitions": "The set comprises exactly the positive lengths n from Definitions 2.2–2.3 using i + k*d.",
+      "dependencies": "The target imports Mathlib's GoldenRatio and ConditionallyCompleteLattice.Basic. The proof imports FibonacciMapBound from TrureTuring ae730907a652f2aa2eabd563a82c9a38e038b9d3 and uses MechanicalGoldenBridge to identify the same word.",
+      "hypotheses": "Every positive difference is admitted and the positivity test on n agrees with progression length.",
+      "nonvacuity": "Length one is realized at start zero by its actual letter. The set of admissible lengths has a finite upper bound for each positive difference and its natural supremum is a member, as proved explicitly in FibonacciMapBound. This also justifies natural subtraction by one.",
+      "quantifiers": "The witnesses range over starts i : ℕ and both symbols : Bool. Every k from 0 to n − 1 is checked.",
+      "scope_and_credit": "Gandhar Joshi and Dan Rust posed Conjecture 4.24 in arXiv:2501.05830v2, p. 20. Their Theorems 4.6 and 4.15 classify the maximum by step distance. TrureTuring proves the full strict bound in D5.S1.Words.result at ae730907a652f2aa2eabd563a82c9a38e038b9d3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes d = 1, for which the source gives A(1) = 2. The rotation coordinate starts at i + 1. The letter threshold is never reached by an irrationality argument, and the length-one progression includes k = 0.",
+      "clause": "strict-bound",
+      "conclusion": "The ordered real comparison is strictly less than √5/τ, with the subtraction by one retained for every d.",
+      "definitions": "Natural subtraction by one agrees with the real numerator since the maximum is at least one. Both numerator and denominator are cast to ℝ.",
+      "dependencies": "The target imports Mathlib's GoldenRatio and ConditionallyCompleteLattice.Basic. The proof imports FibonacciMapBound from TrureTuring ae730907a652f2aa2eabd563a82c9a38e038b9d3 and uses MechanicalGoldenBridge to identify the same word.",
+      "hypotheses": "The coercion of d is strictly positive, including d = 1.",
+      "nonvacuity": "Length one is realized at start zero by its actual letter. The set of admissible lengths has a finite upper bound for each positive difference and its natural supremum is a member, as proved explicitly in FibonacciMapBound. This also justifies natural subtraction by one.",
+      "quantifiers": "The target universally quantifies d : ℕ and assumes 0 < d.",
+      "scope_and_credit": "Gandhar Joshi and Dan Rust posed Conjecture 4.24 in arXiv:2501.05830v2, p. 20. Their Theorems 4.6 and 4.15 classify the maximum by step distance. TrureTuring proves the full strict bound in D5.S1.Words.result at ae730907a652f2aa2eabd563a82c9a38e038b9d3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31c734f9ce29d5f3ef36749d50d3c2aba26c6e3ac53851220e531d80d44c2fea",
+  "repository": "lean4human/L4H-20261208-022945-C9A6-JoshiRustConjecture424FibonacciMAPBound",
+  "reviewer_operation": "site-review-_YdhKbNteCOQItsxBmq_ueMwC1z0emgAZuGH4BaK4gk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the fixed v2 PDF at Definitions 2.2–2.3, Proposition 4.1 and Conjecture 4.24 against both language versions, the frozen manuscript and the actual Target.lean. The word, positive differences including d = 1, unrestricted starts and letters, attained global maximum, and the strict corrected ratio all agree. Proposition 4.1 and 2 − τ = τ⁻² give the target letter function, and irrationality excludes the internal endpoint. A length-one witness and boundedness of all lengths for each positive difference justify sSup and subtraction by one. The original authors leave the inequality as a conjecture. The fixed TrureTuring theorem covers that exact inequality. Conjecture 3.19 concerns earliest starts, and the sentence after Conjecture 4.24 suggests a separate stronger bound on non-Fibonacci differences.",
+  "source_digest": "7cfa126e53a83781cfe0394326e3effe872c52a71de0a3ad5de041c4b9f40c7c",
+  "target_id": "proposition"
+}

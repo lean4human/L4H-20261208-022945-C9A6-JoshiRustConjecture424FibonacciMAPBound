@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(f=(f_i)_{i\\ge 0}=010010100100101\\cdots\\) be the zero-indexed infinite Fibonacci word, the fixed point obtained by iterating \\(0\\mapsto 01,\\ 1\\mapsto 0\\) on \\(0\\).",
+      "id": "fibonacci-word",
+      "lean_fragment": "noncomputable def joshiRustFibonacciLetter (i : ℕ) : Bool :=\n  decide (2 - Real.goldenRatio < Int.fract (((i + 1 : ℕ) : ℝ) * Real.goldenRatio))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer \\(d\\), let \\(A(d)\\) be the maximum positive length \\(\\ell\\) for which some starting index \\(i\\ge 0\\) satisfies\n\\[\nf_i=f_{i+d}=\\cdots=f_{i+(\\ell-1)d}.\n\\]\nBoth letters are allowed.",
+      "id": "maximum-length",
+      "lean_fragment": "noncomputable def joshiRustMAPMaximum (d : ℕ) : ℕ :=\n  sSup {n : ℕ | ∃ i : ℕ, ∃ symbol : Bool,\n    0 < n ∧ ∀ k < n, joshiRustFibonacciLetter (i + k * d) = symbol}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With \\(\\tau=(1+\\sqrt{5})/2\\), the conjecture asserts that for every integer \\(d\\ge 1\\),\n\\[\n\\frac{A(d)-1}{d}<\\frac{\\sqrt{5}}{\\tau}.\n\\]",
+      "id": "strict-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    ((joshiRustMAPMaximum d - 1 : ℕ) : ℝ) / (d : ℝ) <\n      Real.sqrt 5 / Real.goldenRatio",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-441039d849ee8e8df3ffb5cbca3aaf87dca7de4e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the bound for every positive difference and the maximum over every starting position and both letters of the Fibonacci word.",
+      "credit": "Gandhar Joshi and Dan Rust posed Conjecture 4.24 in arXiv:2501.05830v2, p. 20. Their Theorems 4.6 and 4.15 classify the maximum by step distance. TrureTuring proves the full strict bound in D5.S1.Words.result at ae730907a652f2aa2eabd563a82c9a38e038b9d3.",
+      "motivation": "The maximum-length-to-difference ratio approaches √5/τ along Fibonacci differences. Subtracting one from the length gives the strict uniform estimate asked for in Conjecture 4.24.",
+      "statement": "Let \\(f=(f_i)_{i\\ge 0}=010010100100101\\cdots\\) be the zero-indexed infinite Fibonacci word, the fixed point obtained by iterating \\(0\\mapsto 01,\\ 1\\mapsto 0\\) on \\(0\\). For each positive integer \\(d\\), let \\(A(d)\\) be the maximum positive length \\(\\ell\\) for which some starting index \\(i\\ge 0\\) satisfies\n\\[\nf_i=f_{i+d}=\\cdots=f_{i+(\\ell-1)d}.\n\\]\nBoth letters are allowed. With \\(\\tau=(1+\\sqrt{5})/2\\), the conjecture asserts that for every integer \\(d\\ge 1\\),\n\\[\n\\frac{A(d)-1}{d}<\\frac{\\sqrt{5}}{\\tau}.\n\\]",
+      "title": "Joshi–Rust Conjecture 4.24 on the longest monochromatic arithmetic progressions in the Fibonacci word"
+    },
+    "zh": {
+      "contribution": "冻结目标覆盖无限斐波那契词中的每个正整数公差，并对所有起点和两种字母取可达到的全局最长长度。",
+      "credit": "Gandhar Joshi 与 Dan Rust 在 arXiv:2501.05830v2 第 20 页提出猜想 4.24。原文定理 4.6 与 4.15 给出按步长距离区分的精确公式。完整严格上界的 Lean 证明归功于 TrureTuring 固定提交 ae730907a652f2aa2eabd563a82c9a38e038b9d3 中的 D5.S1.Words.result。",
+      "motivation": "公差取斐波那契数时，最长长度与公差之比趋于 √5/τ。猜想 4.24 在最长长度减一后，对所有正整数公差提出同一个严格上界。",
+      "statement": "设 \\(f=(f_i)_{i\\ge 0}=010010100100101\\cdots\\) 为从下标零开始的无限斐波那契词，即从 \\(0\\) 出发反复应用替换 \\(0\\mapsto 01,\\ 1\\mapsto 0\\) 得到的不动点。对每个正整数 \\(d\\)，令 \\(A(d)\\) 为使某个起点 \\(i\\ge 0\\) 满足\n\\[\nf_i=f_{i+d}=\\cdots=f_{i+(\\ell-1)d}\n\\]\n的最大正整数长度 \\(\\ell\\)。等差数列可以由任一字母组成。令 \\(\\tau=(1+\\sqrt{5})/2\\)。猜想断言对每个整数 \\(d\\ge 1\\)，都有\n\\[\n\\frac{A(d)-1}{d}<\\frac{\\sqrt{5}}{\\tau}.\n\\]",
+      "title": "Joshi–Rust 猜想 4.24：斐波那契词中最长单色等差数列的严格上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-022945-C9A6-JoshiRustConjecture424FibonacciMAPBound",
+  "review_scope": {
+    "boundary_cases": "The quantifier includes d = 1, for which the source gives A(1) = 2. The rotation coordinate starts at i + 1. The letter threshold is never reached by an irrationality argument, and the length-one progression includes k = 0.",
+    "correspondence": {
+      "conclusion": "The strict real inequality has numerator A(d) − 1 and right-hand side √5/τ.",
+      "correspondence": "The fractional-part formula reads letter zero when 2 − τ < {(i + 1)τ}, with true encoding zero. An existential start and letter and a universal k < n give exactly the length test. Finiteness and attainment identify the natural supremum with A(d).",
+      "definitions": "Example 2.1 and Proposition 4.1 describe the same infinite zero-indexed Fibonacci word. Definitions 2.2–2.3 take the maximum length over all starts and both letters.",
+      "hypotheses": "The only hypothesis is 0 < d for d : ℕ. No restriction on Fibonacci or non-Fibonacci differences is imposed.",
+      "reviewer": "site-review-_YdhKbNteCOQItsxBmq_ueMwC1z0emgAZuGH4BaK4gk",
+      "scope": "The theorem covers the whole numbered conjecture. The nearby remark about omitting the correction on non-Fibonacci differences and Conjecture 3.19 about earliest starts concern different assertions.",
+      "source_statement": "Conjecture 4.24 on p. 20 of arXiv:2501.05830v2 asserts (A(d) − 1)/d < √5/τ for every d ≥ 1."
+    },
+    "dependencies": "The target imports Mathlib's GoldenRatio and ConditionallyCompleteLattice.Basic. The proof imports FibonacciMapBound from TrureTuring ae730907a652f2aa2eabd563a82c9a38e038b9d3 and uses MechanicalGoldenBridge to identify the same word.",
+    "domains": "Positive integer differences, all nonnegative starts, both Boolean letters, and positive natural lengths. The ratio is real.",
+    "nonvacuity": "Length one is realized at start zero by its actual letter. The set of admissible lengths has a finite upper bound for each positive difference and its natural supremum is a member, as proved explicitly in FibonacciMapBound. This also justifies natural subtraction by one.",
+    "preparer": "site-publication-441039d849ee8e8df3ffb5cbca3aaf87dca7de4e",
+    "reviewer": "site-review-_YdhKbNteCOQItsxBmq_ueMwC1z0emgAZuGH4BaK4gk",
+    "source_sha256": "7cfa126e53a83781cfe0394326e3effe872c52a71de0a3ad5de041c4b9f40c7c",
+    "target_digest": "0dfa6fce53949484a07d5f34b54dc9af216788cb3bfc0c8b0f3aa6e78be2b3c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gandhar Joshi",
+      "Dan Rust"
+    ],
+    "locator": "arXiv:2501.05830v2, §4.3.2, p. 20, Conjecture 4.24. Definitions 2.2–2.3, Proposition 4.1 and Table 2 specify the scope and d=1.",
+    "path": "README.md",
+    "prior_credit": "Joshi and Rust give exact formulas in the two step-distance regimes in Theorems 4.6 and 4.15 and give A(1)=2 in Table 2. The TrureTuring development proves the entire strict bound in D5.S1.Words.result at the cited fixed revision.",
+    "revision": "441039d849ee8e8df3ffb5cbca3aaf87dca7de4e",
+    "sha256": "7cfa126e53a83781cfe0394326e3effe872c52a71de0a3ad5de041c4b9f40c7c"
+  },
+  "source_digest": "7cfa126e53a83781cfe0394326e3effe872c52a71de0a3ad5de041c4b9f40c7c",
+  "sources": {
+    "README.md": {
+      "sha256": "7cfa126e53a83781cfe0394326e3effe872c52a71de0a3ad5de041c4b9f40c7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Real.GoldenRatio\nimport Mathlib.Order.ConditionallyCompleteLattice.Basic\n\n/-- Proposition 4.1, with `true` representing 0 and `false` representing 1.\nThe boundary `2 - τ = τ⁻²` is never reached at a positive rotation index. -/\nnoncomputable def joshiRustFibonacciLetter (i : ℕ) : Bool :=\n  decide (2 - Real.goldenRatio < Int.fract (((i + 1 : ℕ) : ℝ) * Real.goldenRatio))\n\n/-- The maximum positive length at difference `d`, over both letters and all starts. -/\nnoncomputable def joshiRustMAPMaximum (d : ℕ) : ℕ :=\n  sSup {n : ℕ | ∃ i : ℕ, ∃ symbol : Bool,\n    0 < n ∧ ∀ k < n, joshiRustFibonacciLetter (i + k * d) = symbol}\n\n/-- Joshi and Rust, Conjecture 4.24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    ((joshiRustMAPMaximum d - 1 : ℕ) : ℝ) / (d : ℝ) <\n      Real.sqrt 5 / Real.goldenRatio\n",
+    "state": "preparing",
+    "target_digest": "0dfa6fce53949484a07d5f34b54dc9af216788cb3bfc0c8b0f3aa6e78be2b3c8"
+  },
+  "target_id": "proposition"
+}
