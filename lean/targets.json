@@ -24,6 +24,30 @@
           "value": "该猜想对所有公差统一约束最长单色等差数列的长度。减去一项的修正对应斐波那契数公差下 \\(A(d)/d\\) 超出极限的现象。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifier includes d = 1, for which the source gives A(1) = 2. The rotation coordinate starts at i + 1. The letter threshold is never reached by an irrationality argument, and the length-one progression includes k = 0.",
+        "correspondence": {
+          "conclusion": "The strict real inequality has numerator A(d) − 1 and right-hand side √5/τ.",
+          "correspondence": "The fractional-part formula reads letter zero when 2 − τ < {(i + 1)τ}, with true encoding zero. An existential start and letter and a universal k < n give exactly the length test. Finiteness and attainment identify the natural supremum with A(d).",
+          "definitions": "Example 2.1 and Proposition 4.1 describe the same infinite zero-indexed Fibonacci word. Definitions 2.2–2.3 take the maximum length over all starts and both letters.",
+          "hypotheses": "The only hypothesis is 0 < d for d : ℕ. No restriction on Fibonacci or non-Fibonacci differences is imposed.",
+          "reviewer": "site-review-_YdhKbNteCOQItsxBmq_ueMwC1z0emgAZuGH4BaK4gk",
+          "scope": "The theorem covers the whole numbered conjecture. The nearby remark about omitting the correction on non-Fibonacci differences and Conjecture 3.19 about earliest starts concern different assertions.",
+          "source_statement": "Conjecture 4.24 on p. 20 of arXiv:2501.05830v2 asserts (A(d) − 1)/d < √5/τ for every d ≥ 1."
+        },
+        "dependencies": "The target imports Mathlib's GoldenRatio and ConditionallyCompleteLattice.Basic. The proof imports FibonacciMapBound from TrureTuring ae730907a652f2aa2eabd563a82c9a38e038b9d3 and uses MechanicalGoldenBridge to identify the same word.",
+        "domains": "Positive integer differences, all nonnegative starts, both Boolean letters, and positive natural lengths. The ratio is real.",
+        "evidence": {
+          "audit_sha256": "a6b1f57821da6f745a8cb7a687499a1055751aafad828c9747757b2a65ee88df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31c734f9ce29d5f3ef36749d50d3c2aba26c6e3ac53851220e531d80d44c2fea"
+        },
+        "nonvacuity": "Length one is realized at start zero by its actual letter. The set of admissible lengths has a finite upper bound for each positive difference and its natural supremum is a member, as proved explicitly in FibonacciMapBound. This also justifies natural subtraction by one.",
+        "preparer": "site-publication-441039d849ee8e8df3ffb5cbca3aaf87dca7de4e",
+        "reviewer": "site-review-_YdhKbNteCOQItsxBmq_ueMwC1z0emgAZuGH4BaK4gk",
+        "source_sha256": "7cfa126e53a83781cfe0394326e3effe872c52a71de0a3ad5de041c4b9f40c7c",
+        "target_digest": "0dfa6fce53949484a07d5f34b54dc9af216788cb3bfc0c8b0f3aa6e78be2b3c8"
+      },
       "source": {
         "authors": [
           "Gandhar Joshi",
@@ -35,7 +59,7 @@
         "revision": "441039d849ee8e8df3ffb5cbca3aaf87dca7de4e",
         "sha256": "7cfa126e53a83781cfe0394326e3effe872c52a71de0a3ad5de041c4b9f40c7c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0dfa6fce53949484a07d5f34b54dc9af216788cb3bfc0c8b0f3aa6e78be2b3c8"
     }
   }
