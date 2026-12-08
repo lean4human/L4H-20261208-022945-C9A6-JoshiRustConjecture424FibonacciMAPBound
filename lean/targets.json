@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-022945-C9A6-JoshiRustConjecture424FibonacciMAPBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(f=(f_i)_{i\\ge 0}=010010100100101\\cdots\\) be the zero-indexed infinite Fibonacci word, the fixed point obtained by iterating \\(0\\mapsto 01,\\ 1\\mapsto 0\\) on \\(0\\). For each positive integer \\(d\\), let \\(A(d)\\) be the maximum positive length \\(\\ell\\) for which some starting index \\(i\\ge 0\\) satisfies\n\\[\nf_i=f_{i+d}=\\cdots=f_{i+(\\ell-1)d}.\n\\]\nBoth letters are allowed. With \\(\\tau=(1+\\sqrt{5})/2\\), the conjecture asserts that for every integer \\(d\\ge 1\\),\n\\[\n\\frac{A(d)-1}{d}<\\frac{\\sqrt{5}}{\\tau}.\n\\]",
+          "title": "Joshi–Rust Conjecture 4.24 on the longest monochromatic arithmetic progressions in the Fibonacci word",
+          "value": "The conjecture bounds the corrected ratio of maximum length to difference uniformly in \\(d\\). The one-term correction accounts for the excess of \\(A(d)/d\\) along Fibonacci differences."
+        },
+        "zh": {
+          "statement": "设 \\(f=(f_i)_{i\\ge 0}=010010100100101\\cdots\\) 为从下标零开始的无限斐波那契词，即从 \\(0\\) 出发反复应用替换 \\(0\\mapsto 01,\\ 1\\mapsto 0\\) 得到的不动点。对每个正整数 \\(d\\)，令 \\(A(d)\\) 为使某个起点 \\(i\\ge 0\\) 满足\n\\[\nf_i=f_{i+d}=\\cdots=f_{i+(\\ell-1)d}\n\\]\n的最大正整数长度 \\(\\ell\\)。等差数列可以由任一字母组成。令 \\(\\tau=(1+\\sqrt{5})/2\\)。猜想断言对每个整数 \\(d\\ge 1\\)，都有\n\\[\n\\frac{A(d)-1}{d}<\\frac{\\sqrt{5}}{\\tau}.\n\\]",
+          "title": "Joshi–Rust 猜想 4.24：斐波那契词中最长单色等差数列的严格上界",
+          "value": "该猜想对所有公差统一约束最长单色等差数列的长度。减去一项的修正对应斐波那契数公差下 \\(A(d)/d\\) 超出极限的现象。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gandhar Joshi",
+          "Dan Rust"
+        ],
+        "locator": "arXiv:2501.05830v2, §4.3.2, p. 20, Conjecture 4.24. Definitions 2.2–2.3, Proposition 4.1 and Table 2 specify the scope and d=1.",
+        "path": "README.md",
+        "prior_credit": "Joshi and Rust give exact formulas in the two step-distance regimes in Theorems 4.6 and 4.15 and give A(1)=2 in Table 2. The TrureTuring development proves the entire strict bound in D5.S1.Words.result at the cited fixed revision.",
+        "revision": "441039d849ee8e8df3ffb5cbca3aaf87dca7de4e",
+        "sha256": "7cfa126e53a83781cfe0394326e3effe872c52a71de0a3ad5de041c4b9f40c7c"
+      },
+      "state": "preparing",
+      "target_digest": "0dfa6fce53949484a07d5f34b54dc9af216788cb3bfc0c8b0f3aa6e78be2b3c8"
+    }
+  }
 }
